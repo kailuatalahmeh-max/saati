@@ -3,6 +3,7 @@ generator client {
   output              = "../src/generated/prisma"
   moduleFormat        = "esm"
   importFileExtension = "js"
+  previewFeatures     = ["partialIndexes"]
 }
 
 datasource db {
@@ -10,9 +11,25 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
+  id        String        @id @default(uuid())
+  email     String        @unique
   name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  timeZone  String        @default("Asia/Hebron")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  sessions  WorkSession[]
+}
+
+model WorkSession {
+  id       String    @id @default(uuid())
+  userId   String
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clockIn  DateTime  @db.Timestamptz(3)
+  clockOut DateTime? @db.Timestamptz(3)
+  /// True when a time was typed by the user instead of taken from the server.
+  isManual Boolean   @default(false)
+
+  // At most one open session per user.
+  @@unique([userId], where: raw("\"clockOut\" IS NULL"), map: "WorkSession_one_open_per_user")
+  @@index([userId, clockIn])
 }

@@ -1,4 +1,4 @@
-import { ServiceUnavailableException } from '@nestjs/common';
+import { Logger, ServiceUnavailableException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { HealthController } from './health.controller.js';
@@ -9,12 +9,11 @@ describe('HealthController', () => {
 
   beforeEach(async () => {
     prisma.$queryRaw.mockReset();
+    vi.spyOn(Logger.prototype, 'error').mockImplementation(() => {});
     const module = await Test.createTestingModule({
       controllers: [HealthController],
       providers: [{ provide: PrismaService, useValue: prisma }],
-    })
-      .setLogger(false)
-      .compile();
+    }).compile();
     controller = module.get(HealthController);
   });
 

@@ -4,7 +4,7 @@
 
 A personal app that records your working hours and calculates your overtime and what it is worth.
 
-> **Status:** early development. The project skeleton runs (web app, API and database), but the features below are not built yet. The name is provisional.
+> **Status:** early development. Clocking in and out works for a single local user (there is no sign-in yet); the other features below are not built yet. The name is provisional.
 
 ## The idea
 
@@ -32,7 +32,7 @@ The full work rules, data model and technical decisions are in the [Arabic READM
 
 | Part | Technology |
 | --- | --- |
-| Web app | React, Vite, TypeScript |
+| Web app | React, Vite, TypeScript, Zustand, Axios |
 | API | NestJS |
 | Database | PostgreSQL 17 in Docker, with Prisma |
 
@@ -90,7 +90,7 @@ Run these from `backend`:
 ## Roadmap
 
 - [ ] Database and calculations
-- [ ] Clock in and out, with duplicates prevented
+- [x] Clock in and out, with duplicates prevented
 - [ ] Overtime calculation, with tests
 - [ ] History and manual editing
 - [ ] Monthly summary and export
